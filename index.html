@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Periodic Table of the Elephants</title>
+    <link rel="stylesheet" href="src/styles.css?v=3" />
+  </head>
+  <body>
+    <main>
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Pattern Lab</p>
+          <h1>Periodic Table of the Elephants</h1>
+          <p class="lede">Arrange 84 discovered elephant species by evidence. Reveal one property at a time, find repeating families, predict the missing species, then unlock the hidden genetic marker.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-icon">⚖</span>
+          <div>
+            <span id="round-label">Round 1 of 7</span>
+            <strong id="phase-title">Mass Only</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="phase-strip" id="phase-strip"></div>
+        <div class="actions">
+          <button id="shuffle-button" title="Shuffle remaining cards"><span>⇄</span><span>Shuffle</span></button>
+          <button id="model-button" title="Show one strong model"><span>✦</span><span>Model</span></button>
+          <button id="reset-button" title="Clear the board"><span>↺</span><span>Reset</span></button>
+        </div>
+      </section>
+
+      <section class="mission">
+        <div>
+          <strong id="phase-subtitle">Start with one measurable trait. What ordering makes sense?</strong>
+          <span>Drag cards from the discovery deck into the table. There is more than one way to start, but the best model predicts what is missing.</span>
+        </div>
+        <div class="meters">
+          <span id="placed-meter">0/83 placed</span>
+          <span id="column-meter">0 repeating columns</span>
+          <span id="row-meter">0 smooth rows</span>
+          <span id="marker-meter" hidden>0/83 exact marker order</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="deck" aria-label="Elephant discovery deck">
+          <div class="deck-head">
+            <h2>Discovery Deck</h2>
+            <span id="deck-count">83 cards</span>
+          </div>
+          <div class="cards" id="card-bank"></div>
+        </aside>
+
+        <section class="table-zone">
+          <div class="table-labels" id="table-labels"></div>
+          <div class="periodic-table" id="periodic-table"></div>
+        </section>
+
+        <aside class="inspector">
+          <h2>Evidence</h2>
+          <div id="selected-card"></div>
+          <div class="trend-panel">
+            <h3><span>?</span> Research Notebook</h3>
+            <p id="research-note"></p>
+            <div class="trend-icons">
+              <span>⚖ smooth change</span>
+              <span>💧 repeating need</span>
+              <span>🔊 cycle reset</span>
+            </div>
+          </div>
+          <div class="prediction">
+            <h3>Missing Species Prediction</h3>
+            <label><span>Mass</span><input id="predict-mass" placeholder="student prediction" /></label>
+            <label><span>Tusk size</span><input id="predict-tusk" placeholder="student prediction" /></label>
+            <label><span>Habitat</span><input id="predict-habitat" placeholder="student prediction" /></label>
+            <label><span>Diet</span><input id="predict-diet" placeholder="student prediction" /></label>
+            <label><span>Lifespan</span><input id="predict-lifespan" placeholder="student prediction" /></label>
+            <button class="reveal" id="reveal-missing" onclick="revealMissingElephant()"><span>✓</span><span>Reveal Missing Elephant</span></button>
+            <div class="answer" id="missing-answer" hidden></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="src/app.js?v=3"></script>
+  </body>
+</html>
