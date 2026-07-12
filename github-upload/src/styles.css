@@ -480,6 +480,7 @@ dd {
 }
 
 .trend-panel,
+.helper-panel,
 .prediction {
   margin: 12px;
   padding: 12px;
@@ -489,6 +490,7 @@ dd {
 }
 
 .trend-panel h3,
+.helper-panel h3,
 .prediction h3 {
   display: flex;
   align-items: center;
@@ -496,7 +498,8 @@ dd {
   font-size: 0.95rem;
 }
 
-.trend-panel p {
+.trend-panel p,
+.helper-panel p {
   margin: 8px 0 0;
   color: #455545;
   line-height: 1.45;
@@ -516,6 +519,36 @@ dd {
   color: #314033;
   font-size: 0.82rem;
   font-weight: 700;
+}
+
+.helper-panel {
+  background: #e8f4f7;
+  border-color: #c6dde4;
+}
+
+.helper-panel h3 {
+  color: #214f5b;
+}
+
+.helper-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.helper-actions button {
+  min-height: 38px;
+  border-radius: 8px;
+  border: 1px solid #aacdd8;
+  background: #fffdf6;
+  color: #214f5b;
+  font-weight: 800;
+}
+
+.helper-actions button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(35, 47, 35, 0.1);
 }
 
 .prediction {

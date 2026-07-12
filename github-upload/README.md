@@ -22,6 +22,8 @@ Scientists found 84 kinds of elephants, but nobody knows how they are related. Y
 
 The goal is not to memorize. The goal is to discover the pattern.
 
+If you get stuck, use the **Helper** box. Click **Hint** for a gentle next step, or click **Example** to see how scientists compare clues. The helper will not solve the whole puzzle for you.
+
 ## User Guide for College Students
 
 Students act as Mendeleev-style classifiers working from empirical observations before knowing the underlying organizing variable.
@@ -35,6 +37,8 @@ Students act as Mendeleev-style classifiers working from empirical observations 
 7. Use the model to predict the missing elephant's properties before revealing it.
 8. In the final phase, reveal the genetic marker number.
 9. Discuss how the marker explains the organization but was not required to discover the pattern.
+
+The in-game **Helper** panel provides scaffolding on demand. **Hint** gives a context-aware nudge based on current progress, while **Example** gives a phase-specific example of the reasoning students might use. The intent is to support productive struggle without revealing the table immediately.
 
 Learning targets:
 

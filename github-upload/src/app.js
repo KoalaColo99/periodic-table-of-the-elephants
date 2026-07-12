@@ -37,6 +37,26 @@ const notes = [
   "The genetic marker number is the explanation, not the starting shortcut. Check how it locks the model.",
 ];
 
+const exampleMessages = [
+  "Example: compare E1, E2, and E3. Their masses get a little bigger from left to right. That is the kind of smooth change scientists look for.",
+  "Example: E1 has a short trunk. Later, after several cards, short trunks show up again. A repeated trait can mean a new row or a matching column.",
+  "Example: if two elephants have the same kind of tusks but different masses, they may belong in the same column but different rows.",
+  "Example: ears can help check your table. If one column has mostly medium ears, a tiny-ear elephant probably does not belong there.",
+  "Example: habitat is a clue, not the whole answer. Two elephants can live in similar places, but still need the body-pattern clues to fit.",
+  "Example: when water need, social behavior, foot shape, and trumpet sound all repeat together, you have probably found an elephant family.",
+  "Example: the marker is like the final secret code. It explains the pattern you already discovered, but it was hidden while you were building the table.",
+];
+
+const stageHints = [
+  "Pick four cards with close masses. Put the lightest on the left and the heaviest on the right.",
+  "Look for the place where trunk length starts over. That reset may be the beginning of a new row.",
+  "Choose one tusk type, like short tusks. Try stacking elephants with that tusk type in one column.",
+  "Use ear size to test a column. If one card looks very different, move it and see whether the pattern improves.",
+  "Now check whether neighboring cards also make sense for habitat and diet. Good rows usually change gradually, not randomly.",
+  "Try reading one column from top to bottom. Do social behavior and water need feel like a repeating family?",
+  "Now compare the marker numbers. They should move left to right, then continue on the next row.",
+];
+
 let phaseIndex = 0;
 let draggedId = null;
 let selectedId = 1;
@@ -133,6 +153,7 @@ function render() {
   renderInspector();
   updateMeters();
   wireCards();
+  wireHelper();
 }
 
 function renderPhases() {
@@ -202,6 +223,40 @@ function updateMeters() {
   document.getElementById("column-meter").textContent = `${groups} repeating columns`;
   document.getElementById("row-meter").textContent = `${rows} smooth rows`;
   document.getElementById("marker-meter").textContent = `${correctCount}/83 exact marker order`;
+}
+
+function currentProgressHint() {
+  const placedCount = Object.keys(placements).length;
+  const selected = elephantFor(selectedId);
+  if (placedCount === 0) {
+    return `Try dragging ${selected.name} into any empty square. You can move it later. Scientists revise their models.`;
+  }
+  if (placedCount < 6) {
+    return "Nice start. Add a few more elephants that share one visible clue, then compare what changes and what repeats.";
+  }
+  const misplaced = Object.entries(placements).find(([slot, id]) => Number(slot) + 1 !== Number(id));
+  if (misplaced) {
+    const [slot, id] = misplaced;
+    const elephant = elephantFor(Number(id));
+    const row = Math.floor(Number(slot) / GROUPS) + 1;
+    const column = (Number(slot) % GROUPS) + 1;
+    return `${elephant.name} is in row ${row}, family ${column}. Check its neighbors. Do their clues change smoothly, or does this card feel like it starts a different pattern?`;
+  }
+  if (placedCount < visibleElephants.length) {
+    return "Your placed cards are making a strong pattern. Keep extending the row left to right before starting the next row.";
+  }
+  return "Your table is complete except the missing elephant. Use the cards around the empty square to predict its mass, tusks, habitat, diet, and lifespan.";
+}
+
+function showHelperMessage(message) {
+  document.getElementById("helper-message").textContent = message;
+}
+
+function wireHelper() {
+  const hintButton = document.getElementById("hint-button");
+  const exampleButton = document.getElementById("example-button");
+  hintButton.onclick = () => showHelperMessage(currentProgressHint());
+  exampleButton.onclick = () => showHelperMessage(exampleMessages[phaseIndex]);
 }
 
 function wireCards() {
